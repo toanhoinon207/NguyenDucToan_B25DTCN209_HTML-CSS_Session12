@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Session12_BTTH</title>
+    </head>
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+        }
+        body{
+            background: #f3f6fb;
+            color: #222;
+        }
+        .header{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            background: linear-gradient(180deg, #0d6efd, #0b5ed7);
+            color: #fff;
+        }
+        .logo{
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .search{
+            flex: 1;
+            margin: 0 40px;
+        }
+        .search input{
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 999px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+        .search input::placeholder{
+            color: rgba(255,255,255,0.8);
+        }
+        .menu a{
+            color: #fff;
+            text-decoration: none;
+            margin-left: 28px;
+        }
+        .hamburger{
+            display: none;
+            font-size: 26px;
+        }
+        .container{
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .welcome{
+            background: #fff;
+            border-radius: 14px;
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .welcome p{
+            color: #555;
+        }
+        .welcome-progress{
+            min-width: 260px;
+        }
+        .progress{
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .progress-fill{
+            width: 68%;
+            height: 100%;
+            background: #0d6efd;
+        }
+        .section{
+            margin-bottom: 36px;
+        }
+        .section h3{
+            margin-bottom: 16px;
+            color: #0d6efd;
+        }
+        .course-grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .course-grid.small{
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .course-card{
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .course-card img{
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+        .course-content{
+            padding: 14px 16px;
+        }
+        .course-content p{
+            font-size: 14px;
+            color: #555;
+            margin: 6px 0;
+        }
+        .course-content button{
+            margin-top: 8px;
+            padding: 8px 14px;
+            background: #0d6efd;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px){
+            .search,
+            .menu{
+                display: none;
+            }
+            .hamburger{
+                display: block;
+            }
+            .welcome{
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .course-grid,
+            .course-grid.small{
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <body>
+        <header class="header">
+            <div class="logo">Elearning</div>
+            <div class="search">
+                <input type="text" placeholder="Tìm khóa học..." />
+            </div>
+            <nav class="menu">
+                <a href="#">Khóa học</a>
+                <a href="#">Tiến độ</a>
+                <a href="#">Hồ sơ</a>
+            </nav>
+            <div class="hamburger">☰</div>
+        </header>
+        <main class="container">
+            <section class="welcome">
+                <div>
+                    <h2>Xin chào, Bạn tôi!</h2>
+                    <p>Chúc bạn học tập hiệu quả hôm nay</p>
+                </div>
+                <div class="welcome-progress">
+                    <span>Tiến độ tổng: 68%</span>
+                    <div class="progress">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <h3>Khóa học đang học</h3>
+                <div class="course-grid">
+                    <div class="course-card">
+                        <img src="https://picsum.photos/400/250?1">
+                        <div class="course-content">
+                            <h4>CSS Flexbox & Grid</h4>
+                            <p>Hoàn thành: 85%</p>
+                            <button>Tiếp tục học</button>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <img src="https://picsum.photos/400/250?2">
+                        <div class="course-content">
+                            <h4>JavaScript Cơ bản</h4>
+                            <p>Hoàn thành: 42%</p>
+                            <button>Tiếp tục học</button>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <img src="https://picsum.photos/400/250?3">
+                        <div class="course-content">
+                            <h4>Responsive Web Design</h4>
+                            <p>Hoàn thành: 95%</p>
+                            <button>Tiếp tục học</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <h3>Khóa học gợi ý</h3>
+                <div class="course-grid small">
+                    <div class="course-card">
+                        <img src="https://picsum.photos/600/300?4">
+                        <div class="course-content">
+                            <h4>React cho người mới</h4>
+                            <p>Bắt đầu ngay hôm nay</p>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <img src="https://picsum.photos/600/300?5">
+                        <div class="course-content">
+                            <h4>Python Cơ bản</h4>
+                            <p>Phù hợp beginner</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
